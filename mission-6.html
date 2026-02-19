@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16161a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Studio: Glossary panel — ARCHITECT // 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/code-theme.css" />
+  <link rel="stylesheet" href="css/mission-6-studio.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="studio-page">
+  <header class="studio-header">
+    <a href="dashboard.html" class="studio-header-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> ARCHITECT // 5</a>
+    <span class="studio-header-tag">Description lists</span>
+  </header>
+
+  <main class="studio-main">
+    <div class="studio-intro">
+      <h1 class="studio-intro-title">Build a glossary panel</h1>
+      <p class="studio-intro-desc">See the sample below. Build something that <strong>looks the same</strong> using your snippets. The words in the pool are different — copy the structure, not the text.</p>
+    </div>
+
+    <div class="studio-layout">
+      <!-- What to build: clear sample of a description list (they see it, design similar; different content = no guessing) -->
+      <section class="studio-ref mission6-ref-wrap" aria-label="What to build">
+        <div class="studio-ref-card mission6-visual-card">
+          <div class="studio-ref-label">
+            <i class="fas fa-image" aria-hidden="true"></i>
+            <span>What to build</span>
+          </div>
+          <div class="mission6-visual-body">
+            <p class="mission6-visual-caption">Build something that <strong>looks like this</strong>. Your snippets use different words — same structure only.</p>
+            <div class="mission6-sample-dl-wrap" aria-hidden="true">
+              <dl class="mission6-sample-dl">
+                <dt>Fermentation</dt>
+                <dd>Converts sugars into alcohol or acids.</dd>
+                <dt>Emulsify</dt>
+                <dd>Mix.</dd>
+                <dt>Zest</dt>
+                <dd>The outer coloured part of citrus peel used for flavour.</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tag bank + construction -->
+      <section class="studio-build">
+        <div class="studio-build-card">
+          <div class="studio-build-label">
+            <i class="fas fa-cubes" aria-hidden="true"></i>
+            <span>Snippets — pick and place in order</span>
+          </div>
+          <div class="studio-build-pool drag-drop-target" id="mission6-pool" data-list-type="pool">
+            <div class="studio-pool-inner" id="mission6-snippets"></div>
+          </div>
+        </div>
+        <div class="studio-build-card">
+          <div class="studio-build-label">
+            <i class="fas fa-layer-group" aria-hidden="true"></i>
+            <span>Construction area</span>
+          </div>
+          <div class="studio-build-canvas drag-drop-target" id="mission6-dl" data-list-type="dl">
+            <div class="code-lines" id="mission6-dl-lines"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live preview (Design only) + integrity -->
+      <section class="studio-preview-wrap">
+        <div class="studio-preview-toolbar">
+          <span class="studio-preview-label">Your output</span>
+          <div class="studio-integrity" id="mission6-integrity" aria-live="polite">
+            <span class="studio-integrity-breakdown" id="mission6-integrity-breakdown">—</span>
+            <span class="studio-integrity-value" id="mission6-integrity-value">0%</span>
+          </div>
+        </div>
+        <div class="studio-preview-panel studio-preview-panel--design">
+          <div class="studio-preview-inner">
+            <div id="mission6-preview-dl" class="studio-preview-render" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="studio-actions">
+      <button type="button" id="mission6-reset" class="studio-btn studio-btn--secondary">Reset</button>
+      <button type="button" id="mission6-deploy" class="studio-btn studio-btn--primary"><i class="fas fa-rocket" aria-hidden="true"></i> Deploy</button>
+    </div>
+
+    <div id="mission6-feedback" class="studio-feedback hidden" role="status" aria-live="polite"></div>
+
+    <div id="mission6-result-overlay" class="deploy-result-overlay deploy-result-overlay--hidden" role="alert" aria-live="assertive" aria-modal="true" aria-hidden="true">
+      <div class="deploy-result-overlay-backdrop" id="mission6-result-overlay-backdrop"></div>
+      <div class="deploy-result-overlay-card" id="mission6-result-overlay-card">
+        <div class="deploy-result-overlay-content" id="mission6-result-overlay-content"></div>
+        <button type="button" id="mission6-result-dismiss" class="deploy-result-overlay-dismiss deploy-result-overlay-dismiss--hidden" aria-label="Try again">Try again</button>
+      </div>
+    </div>
+
+    <div id="puzzle-drop-preview" class="puzzle-drop-preview" aria-hidden="true">Drop as #1</div>
+
+    <div id="mission6-badge-overlay" class="mission6-badge-overlay" aria-hidden="true" role="dialog" aria-labelledby="mission6-badge-title">
+      <div class="mission6-badge-confetti" id="mission6-badge-confetti" aria-hidden="true"></div>
+      <div class="mission6-badge-card">
+        <div class="mission6-badge-icon" aria-hidden="true"><i class="fas fa-crown"></i></div>
+        <h2 id="mission6-badge-title" class="mission6-badge-title">Glossary Master</h2>
+        <p class="mission6-badge-desc">Term–definition structure complete.</p>
+        <button type="button" id="mission6-badge-home" class="mission6-badge-btn"><i class="fas fa-home" aria-hidden="true"></i> Take me home</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/mission-6.js"></script>
+</body>
+</html>

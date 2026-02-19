@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16161a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Protocol Console — Forms · ARCHITECT // 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/code-theme.css" />
+  <link rel="stylesheet" href="css/mission-6-studio.css" />
+  <link rel="stylesheet" href="css/mission-5-forms.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="studio-page studio-page--mission5">
+  <header class="studio-header mission5-header">
+    <a href="dashboard.html" class="studio-header-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> ARCHITECT // 5</a>
+    <span class="studio-header-tag mission5-header-tag"><i class="fas fa-envelope" aria-hidden="true"></i> Communication</span>
+  </header>
+
+  <main class="studio-main">
+    <div class="studio-intro mission5-intro">
+      <h1 class="studio-intro-title">Compile a support request form</h1>
+      <p class="studio-intro-desc">This mission is about <strong>real-world form engineering</strong>: semantics, validation, and accessibility. Follow the rules. Build the form <strong>line-by-line</strong> with the correct bindings.</p>
+    </div>
+
+    <section class="mission5-writeup-wrap" aria-label="Rules">
+      <div class="mission5-writeup-card">
+        <div class="mission5-writeup-label">
+          <i class="fas fa-scroll" aria-hidden="true"></i>
+          <span>Rules — follow these exactly</span>
+        </div>
+        <ul class="mission5-writeup-list">
+          <li>Use a real <strong><code>&lt;form&gt;</code></strong> with <strong><code>action="/support"</code></strong> and <strong><code>method="post"</code></strong>.</li>
+          <li>Group fields with <strong><code>&lt;fieldset&gt;</code></strong> and a <strong><code>&lt;legend&gt;</code></strong> that reads <strong><span id="mission5-token-legend">—</span></strong>.</li>
+          <li>Every field needs a <strong><code>&lt;label for="…"&gt;</code></strong> that matches the control’s <strong><code>id</code></strong>. No placeholder-only UX.</li>
+          <li>The email input must be <strong><code>type="email"</code></strong>, <strong><code>autocomplete="email"</code></strong>, and <strong>required</strong>.</li>
+          <li>The name input must have <strong><code>name="name"</code></strong>, <strong><code>autocomplete="name"</code></strong>, and <strong>required</strong>.</li>
+          <li>The name label text must be <strong><span id="mission5-token-nameLabel">—</span></strong> and the email label text must be <strong><span id="mission5-token-emailLabel">—</span></strong>.</li>
+          <li>Add a help line for email with text <strong><span id="mission5-token-emailHelp">—</span></strong> and bind it with <strong><code>aria-describedby="email-help"</code></strong>.</li>
+          <li>Message label text must be <strong><span id="mission5-token-messageLabel">—</span></strong>.</li>
+          <li>The message control must be a <strong><code>&lt;textarea&gt;</code></strong> with <strong><code>name="message"</code></strong>, <strong><code>rows="4"</code></strong>, and <strong>required</strong>.</li>
+          <li>Button must be <strong><code>&lt;button type="submit"&gt;<span id="mission5-token-buttonText">—</span>&lt;/button&gt;</code></strong>.</li>
+          <li>Order matters: open wrapper → build fields → close wrapper. One wrong line breaks integrity.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="studio-layout">
+      <section class="studio-ref mission5-ref-wrap" aria-label="What to build">
+        <div class="studio-ref-card mission5-visual-card">
+          <div class="studio-ref-label mission5-ref-label">
+            <i class="fas fa-eye" aria-hidden="true"></i>
+            <span>What to build</span>
+          </div>
+          <div class="mission5-visual-body">
+            <p class="mission5-visual-caption">Build a semantic, accessible support form. Match structure, bindings, and the exact texts in the rules.</p>
+            <div class="mission5-sample-form-wrap" aria-hidden="true">
+              <form class="mission5-sample-form">
+                <fieldset>
+                  <legend id="mission5-sample-legend">—</legend>
+                  <label for="name" id="mission5-sample-label-name">—</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required />
+                  <label for="email" id="mission5-sample-label-email">—</label>
+                  <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-help" required />
+                  <p id="email-help" class="mission5-sample-help">—</p>
+                  <label for="message" id="mission5-sample-label-message">—</label>
+                  <textarea id="message" name="message" rows="4" required></textarea>
+                  <button type="submit" id="mission5-sample-btn">—</button>
+                </fieldset>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio-build">
+        <div class="studio-build-card mission5-build-card">
+          <div class="studio-build-label mission5-build-label">
+            <i class="fas fa-cubes" aria-hidden="true"></i>
+            <span>Snippets — tap one, then tap the construction area to place it (or drag)</span>
+          </div>
+          <div class="studio-build-pool studio-pool-inner drag-drop-target" id="mission5-pool" data-list-type="pool">
+            <!-- Snippets rendered here by JS -->
+          </div>
+        </div>
+
+        <div class="studio-build-card mission5-build-card mission5-canvas-card">
+          <div class="studio-build-label mission5-build-label">
+            <i class="fas fa-list-ol" aria-hidden="true"></i>
+            <span>Form contract — line by line</span>
+          </div>
+          <div class="studio-build-canvas drag-drop-target" id="mission5-canvas" data-list-type="lines">
+            <div class="code-lines mission5-code-lines" id="mission5-lines"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio-preview-wrap">
+        <div class="studio-preview-toolbar">
+          <span class="studio-preview-label">Your output</span>
+          <div class="studio-integrity mission5-integrity" id="mission5-integrity" aria-live="polite">
+            <span class="studio-integrity-breakdown" id="mission5-integrity-breakdown">—</span>
+            <span class="studio-integrity-value" id="mission5-integrity-value">0%</span>
+          </div>
+        </div>
+        <div class="studio-preview-panel studio-preview-panel--design mission5-preview-panel">
+          <div class="studio-preview-inner mission5-preview-inner">
+            <div id="mission5-preview" class="studio-preview-render mission5-preview-render" aria-live="polite"></div>
+            <div id="mission5-validation" class="mission5-validation" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="studio-actions">
+      <button type="button" id="mission5-reset" class="studio-btn studio-btn--secondary">Reset</button>
+      <button type="button" id="mission5-deploy" class="studio-btn studio-btn--primary"><i class="fas fa-rocket" aria-hidden="true"></i> Deploy</button>
+    </div>
+
+    <div id="mission5-feedback" class="studio-feedback hidden" role="status" aria-live="polite"></div>
+
+    <div id="mission5-result-overlay" class="deploy-result-overlay deploy-result-overlay--hidden" role="alert" aria-live="assertive" aria-modal="true" aria-hidden="true">
+      <div class="deploy-result-overlay-backdrop" id="mission5-result-overlay-backdrop"></div>
+      <div class="deploy-result-overlay-card" id="mission5-result-overlay-card">
+        <div class="deploy-result-overlay-content" id="mission5-result-overlay-content"></div>
+        <button type="button" id="mission5-result-dismiss" class="deploy-result-overlay-dismiss deploy-result-overlay-dismiss--hidden" aria-label="Try again">Try again</button>
+      </div>
+    </div>
+
+    <div id="puzzle-drop-preview" class="puzzle-drop-preview" aria-hidden="true">Drop as #1</div>
+
+    <div id="mission5-badge-overlay" class="mission5-badge-overlay" aria-hidden="true" role="dialog" aria-labelledby="mission5-badge-title">
+      <div class="mission5-badge-confetti" id="mission5-badge-confetti" aria-hidden="true"></div>
+      <div class="mission5-badge-card">
+        <div class="mission5-badge-icon" aria-hidden="true"><i class="fas fa-paper-plane"></i></div>
+        <h2 id="mission5-badge-title" class="mission5-badge-title">Communication Engineer</h2>
+        <p class="mission5-badge-desc">Your form is semantic, validated, and accessible. That’s production-grade.</p>
+        <p class="mission5-badge-oneliner"><code>&lt;label&gt;</code> + <code>for</code> binds humans to inputs. You shipped it.</p>
+        <button type="button" id="mission5-badge-home" class="mission5-badge-btn"><i class="fas fa-home" aria-hidden="true"></i> Take me home</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/mission-5-forms.js"></script>
+</body>
+</html>

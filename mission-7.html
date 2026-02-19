@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Studio: Combine structures — ARCHITECT // 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/code-theme.css" />
+  <link rel="stylesheet" href="css/mission-6-studio.css" />
+  <link rel="stylesheet" href="css/mission-7-studio.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="studio-page studio-page--mission7">
+  <header class="studio-header">
+    <a href="dashboard.html" class="studio-header-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> ARCHITECT // 5</a>
+    <span class="studio-header-tag">Combine structures</span>
+  </header>
+
+  <main class="studio-main">
+    <div class="studio-intro">
+      <h1 class="studio-intro-title">Match the structure</h1>
+      <p class="studio-intro-desc">Recreate what you see. Place each component where it belongs.</p>
+    </div>
+
+    <div class="studio-layout studio-layout--mission7">
+      <section class="studio-ref" aria-label="Target output">
+        <div class="studio-ref-card">
+          <div class="studio-ref-body">
+            <div class="studio-ref-mock studio-ref-mock--combined" id="mission7-ref-mock">
+              <!-- Injected by JS: numbers, bullets, term–definition only -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tag bank -->
+      <section class="studio-build">
+        <div class="studio-build-card">
+          <div class="studio-build-pool drag-drop-target" id="mission7-pool" data-list-type="pool">
+            <div class="studio-pool-inner" id="mission7-snippets"></div>
+          </div>
+        </div>
+
+        <div class="studio-build-card studio-build-card--editor">
+          <div class="studio-editor-canvas drag-drop-target" id="mission7-editor" data-list-type="editor">
+            <div class="code-lines mission7-editor-lines" id="mission7-editor-lines"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio-preview-wrap">
+        <div class="studio-preview-toolbar">
+          <span class="studio-preview-label" id="mission7-preview-caption">Your output appears below.</span>
+          <div class="studio-integrity" id="mission7-integrity" aria-live="polite">
+            <span class="studio-integrity-breakdown" id="mission7-integrity-breakdown">—</span>
+            <span class="studio-integrity-value" id="mission7-integrity-value">0%</span>
+          </div>
+        </div>
+        <div class="studio-preview-panel">
+          <div class="studio-preview-inner studio-preview-inner--single">
+            <div id="mission7-preview-output" class="studio-preview-render mission7-preview-output" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="studio-actions">
+      <button type="button" id="mission7-reset" class="studio-btn studio-btn--secondary">Reset</button>
+      <button type="button" id="mission7-deploy" class="studio-btn studio-btn--primary"><i class="fas fa-rocket" aria-hidden="true"></i> Deploy</button>
+    </div>
+
+    <div id="mission7-feedback" class="studio-feedback hidden" role="status" aria-live="polite"></div>
+
+    <div id="mission7-result-overlay" class="deploy-result-overlay deploy-result-overlay--hidden" role="alert" aria-live="assertive" aria-modal="true" aria-hidden="true">
+      <div class="deploy-result-overlay-backdrop" id="mission7-result-overlay-backdrop"></div>
+      <div class="deploy-result-overlay-card" id="mission7-result-overlay-card">
+        <div class="deploy-result-overlay-content" id="mission7-result-overlay-content"></div>
+        <button type="button" id="mission7-result-dismiss" class="deploy-result-overlay-dismiss deploy-result-overlay-dismiss--hidden" aria-label="Try again">Try again</button>
+      </div>
+    </div>
+
+    <div id="puzzle-drop-preview" class="puzzle-drop-preview" aria-hidden="true">Drop as #1</div>
+
+    <div id="mission7-badge-overlay" class="mission7-badge-overlay" aria-hidden="true" role="dialog" aria-labelledby="mission7-badge-title">
+      <div class="mission7-badge-confetti" id="mission7-badge-confetti" aria-hidden="true"></div>
+      <div class="mission7-badge-card">
+        <div class="mission7-badge-icon" aria-hidden="true"><i class="fas fa-crown"></i></div>
+        <h2 id="mission7-badge-title" class="mission7-badge-title">Structure Master</h2>
+        <p class="mission7-badge-desc">All three structures complete.</p>
+        <button type="button" id="mission7-badge-home" class="mission7-badge-btn"><i class="fas fa-home" aria-hidden="true"></i> Take me home</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/mission-7.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Reconnect the Node — Links · ARCHITECT // 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/code-theme.css" />
+  <link rel="stylesheet" href="css/mission-2-node.css" />
+</head>
+<body class="node-page node-page--links">
+  <header class="node-header">
+    <a href="dashboard.html" class="node-back" aria-label="Back to dashboard"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+    <span class="node-badge">Links · Attribute Intelligence</span>
+  </header>
+
+  <main class="node-main">
+    <!-- Stage 1: Visual preview only — no code -->
+    <section class="node-stage node-stage-preview" aria-label="Target">
+      <h1 class="node-title">Reconnect the Node</h1>
+      <p class="node-subtitle">Wire the link and image with the correct attributes. One wrong choice fails the build.</p>
+      <div class="node-target-card node-target-card--links">
+        <div class="node-target-label"><i class="fas fa-eye" aria-hidden="true"></i> Build this</div>
+        <div class="node-target-render">
+          <a href="https://example.com" target="_blank" rel="noopener" class="node-mock-link">Visit Website <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          <div class="node-mock-img-wrap">
+            <span class="node-mock-img"></span>
+            <span class="node-mock-alt">A laptop on a desk</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Tag shells with insertion slots -->
+    <section class="node-stage node-stage-shells" aria-label="Tag builder">
+      <div class="node-shell-label"><i class="fas fa-code" aria-hidden="true"></i> Insert attributes — pick the right ones</div>
+      <div class="node-shells node-shells--links">
+        <div class="node-shell-line">
+          <span class="node-shell-code">&lt;a</span>
+          <div class="node-slot drag-drop-target" id="slot-link-href" data-slot="link-href" aria-label="href attribute"></div>
+          <div class="node-slot drag-drop-target" id="slot-link-target" data-slot="link-target" aria-label="target attribute"></div>
+          <span class="node-shell-code">&gt;Visit Website&lt;/a&gt;</span>
+        </div>
+        <div class="node-shell-line">
+          <span class="node-shell-code">&lt;img</span>
+          <div class="node-slot drag-drop-target" id="slot-img-src" data-slot="img-src" aria-label="src attribute"></div>
+          <div class="node-slot drag-drop-target" id="slot-img-alt" data-slot="img-alt" aria-label="alt attribute"></div>
+          <span class="node-shell-code">&gt;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Attribute bank -->
+    <section class="node-stage node-stage-bank" aria-label="Attribute bank">
+      <div class="node-bank-label"><i class="fas fa-layer-group" aria-hidden="true"></i> Attribute bank</div>
+      <div class="node-bank drag-drop-target" id="node-pool" data-slot="pool">
+        <div class="node-bank-inner" id="node-pool-inner"></div>
+      </div>
+      <p class="node-hint">Tap to select, then tap a slot to place — or drag.</p>
+    </section>
+
+    <!-- Live preview -->
+    <section class="node-stage node-stage-output" aria-label="Your output">
+      <div class="node-output-header">
+        <span class="node-output-title">Your output</span>
+        <div class="node-score" id="node-score" aria-live="polite">
+          <span class="node-score-total" id="node-score-total">0%</span>
+        </div>
+      </div>
+      <div class="node-score-breakdown" id="node-score-breakdown" aria-live="polite">
+        <span class="node-score-item" id="node-structural">Structural integrity — 0%</span>
+        <span class="node-score-item" id="node-accuracy">Attribute accuracy — 0%</span>
+        <span class="node-score-item" id="node-a11y">Accessibility — 0%</span>
+      </div>
+      <div class="node-preview" id="node-preview">
+        <div class="node-preview-link" id="node-preview-link"></div>
+        <div class="node-preview-img" id="node-preview-img"></div>
+      </div>
+    </section>
+
+    <!-- Validation messages — professional tone -->
+    <div class="node-validation" id="node-validation" role="status" aria-live="polite"></div>
+
+    <div class="node-actions">
+      <button type="button" id="node-reset" class="node-btn node-btn--secondary">Reset</button>
+      <button type="button" id="node-deploy" class="node-btn node-btn--primary"><i class="fas fa-rocket" aria-hidden="true"></i> Deploy</button>
+    </div>
+  </main>
+
+  <!-- 100%: Green glow + Node Completed -->
+  <div class="node-completed" id="node-completed" aria-hidden="true">
+    <div class="node-completed-glow"></div>
+    <div class="node-completed-card">
+      <div class="node-completed-icon" aria-hidden="true"><i class="fas fa-check-double"></i></div>
+      <h2 class="node-completed-title">Node Reconnected</h2>
+      <p class="node-completed-desc">Link and image — structure, attributes, and accessibility.</p>
+      <button type="button" id="node-completed-home" class="node-btn node-btn--primary"><i class="fas fa-home" aria-hidden="true"></i> Take me home</button>
+    </div>
+  </div>
+
+  <div id="node-drop-ghost" class="node-drop-ghost" aria-hidden="true">Drop here</div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/mission-2-node.js"></script>
+</body>
+</html>

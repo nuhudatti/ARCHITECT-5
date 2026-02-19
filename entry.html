@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Register — ARCHITECT // 5</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { serif: ['Lora', 'Georgia', 'serif'], sans: ['Source Sans 3', 'system-ui', 'sans-serif'] },
+          colors: { paper: '#fafaf9', ink: '#1c1917', 'ink-muted': '#78716c', accent: '#1e3a5f', 'accent-light': '#2563eb' },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/code-theme.css" />
+</head>
+<body class="entry-code-page min-h-screen min-h-dvh flex flex-col items-center justify-center p-4 sm:p-6">
+  <div class="w-full max-w-md architect-container">
+    <div class="text-center mb-6 sm:mb-8">
+      <h1 class="entry-title font-serif font-bold">ARCHITECT <span style="color:#569cd6">//</span> 5</h1>
+      <p class="entry-subtitle text-sm mt-1">Cognitive Construction Engine</p>
+    </div>
+    <div class="entry-panel">
+      <p class="text-sm mb-5 sm:mb-6" style="color:#9d9d9d">Enter your details. You’ll get an Architect ID and access to missions.</p>
+      <form id="form-entry" class="space-y-4 sm:space-y-5">
+        <div>
+          <label for="fullName" class="entry-label">Full Name</label>
+          <input type="text" id="fullName" name="fullName" required placeholder="e.g. Jane Doe" autocomplete="name" />
+        </div>
+        <div>
+          <label for="regNumber" class="entry-label">Registration Number</label>
+          <input type="text" id="regNumber" name="regNumber" required placeholder="e.g. 20XX/XXXXX" autocomplete="off" />
+        </div>
+        <div>
+          <label for="department" class="entry-label">Department</label>
+          <input type="text" id="department" name="department" required placeholder="e.g. Computer Science" autocomplete="organization" />
+        </div>
+        <div>
+          <label for="level" class="entry-label">Level</label>
+          <select id="level" name="level" required aria-label="Level">
+            <option value="">Select level</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+            <option value="300">300</option>
+            <option value="400">400</option>
+            <option value="500">500</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <button type="submit" id="btn-submit" class="w-full btn-enter mt-2 tap-target-lg">
+          Enter
+        </button>
+      </form>
+    </div>
+    <p class="text-center text-sm mt-5" style="color:#858585">Already registered? <a href="dashboard.html" class="underline">Go to dashboard</a></p>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/entry.js"></script>
+</body>
+</html>

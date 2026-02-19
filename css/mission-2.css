@@ -1,0 +1,268 @@
+/**
+ * Mission 2: Reconnect portals — Link repair game
+ * Game-like UI: broken link slots, modal choices, live clickable links.
+ */
+.mission-2-page {
+  padding-bottom: 2rem;
+}
+
+.mission-2-intro {
+  margin-bottom: 1.5rem;
+}
+.mission-2-title {
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.5rem 0;
+}
+.mission-2-desc {
+  font-size: 0.9375rem;
+  color: #9d9d9d;
+  line-height: 1.5;
+  margin: 0;
+}
+.mission-2-desc strong {
+  color: #9cdcfe;
+}
+
+.mission-2-playzone {
+  margin-bottom: 1rem;
+}
+.mission-2-page-mock {
+  background: #252526;
+  border: 1px solid #3c3c3c;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.mission-2-page-bar {
+  padding: 10px 16px;
+  background: #2d2d2d;
+  border-bottom: 1px solid #3c3c3c;
+}
+.mission-2-page-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9d9d9d;
+  letter-spacing: 0.05em;
+}
+.mission-2-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+  background: #1e1e1e;
+}
+.mission-2-link-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+  border: 2px dashed #4a4a4a;
+  background: #2d2d2d;
+  color: #cccccc;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mission-2-link-slot:hover {
+  background: #3c3c3c;
+  border-color: #569cd6;
+  color: #fff;
+}
+.mission-2-link-slot:active {
+  transform: scale(0.98);
+}
+.mission-2-link-slot.mission-2-link-slot--fixed {
+  border-style: solid;
+  border-color: rgba(78, 201, 176, 0.5);
+  background: rgba(78, 201, 176, 0.12);
+  color: #4ec9b0;
+}
+.mission-2-link-slot.mission-2-link-slot--fixed:hover {
+  background: rgba(78, 201, 176, 0.2);
+  border-color: #4ec9b0;
+}
+.mission-2-link-slot .mission-2-link-icon {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+.mission-2-main {
+  padding: 1.25rem 16px;
+  background: #252526;
+  border-top: 1px solid #3c3c3c;
+  outline: none;
+}
+.mission-2-main-text {
+  font-size: 14px;
+  color: #9d9d9d;
+  margin: 0;
+}
+
+.mission-2-progress {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(86, 156, 214, 0.12);
+  border: 1px solid rgba(86, 156, 214, 0.3);
+  font-size: 14px;
+  font-weight: 600;
+  color: #9cdcfe;
+  margin-bottom: 1rem;
+}
+
+.mission-2-try-wrap {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: rgba(78, 201, 176, 0.08);
+  border: 1px solid rgba(78, 201, 176, 0.25);
+  border-radius: 10px;
+}
+.mission-2-try-wrap.hidden {
+  display: none;
+}
+.mission-2-try-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4ec9b0;
+  margin: 0 0 4px 0;
+}
+.mission-2-try-desc {
+  font-size: 12px;
+  color: #9d9d9d;
+  margin: 0 0 10px 0;
+}
+.mission-2-try-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mission-2-try-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #9cdcfe;
+  text-decoration: underline;
+  border: 1px solid rgba(86, 156, 214, 0.3);
+}
+.mission-2-try-links a:hover {
+  background: rgba(86, 156, 214, 0.15);
+  color: #fff;
+}
+
+/* Modal */
+.mission-2-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+.mission-2-modal.mission-2-modal--open {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+.mission-2-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.mission-2-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  padding: 1.5rem 1.25rem;
+  background: #252526;
+  border: 1px solid #3c3c3c;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  animation: mission2-modal-in 0.25s ease-out;
+}
+@keyframes mission2-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.mission-2-modal-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.25rem 0;
+}
+.mission-2-modal-slot-label {
+  font-size: 13px;
+  color: #9d9d9d;
+  margin: 0 0 1rem 0;
+}
+.mission-2-modal-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.mission-2-modal-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid #3c3c3c;
+  background: #2d2d2d;
+  color: #d4d4d4;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.mission-2-modal-option:hover {
+  background: #3c3c3c;
+  border-color: #569cd6;
+  color: #fff;
+}
+.mission-2-modal-option .mission-2-option-icon {
+  font-size: 1.25rem;
+  width: 28px;
+  text-align: center;
+  color: #569cd6;
+}
+.mission-2-modal-cancel {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #3c3c3c;
+  background: transparent;
+  color: #9d9d9d;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.mission-2-modal-cancel:hover {
+  background: #2d2d2d;
+  color: #d4d4d4;
+}

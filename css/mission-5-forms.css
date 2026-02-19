@@ -1,0 +1,338 @@
+/**
+ * Mission 5 — Forms: Protocol Console
+ * Semantic + validation + accessibility. Dark studio theme.
+ */
+
+.studio-page--mission5 .mission5-header-tag {
+  color: #34d399;
+}
+
+/* Writeup card (rules) */
+.mission5-writeup-wrap {
+  margin: 0 0 1.5rem 0;
+}
+.mission5-writeup-card {
+  background: rgba(26, 27, 38, 0.6);
+  border: 1px solid rgba(166, 173, 200, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mission5-writeup-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(52, 211, 153, 0.08);
+  border-bottom: 1px solid rgba(166, 173, 200, 0.12);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mission5-writeup-list {
+  margin: 0;
+  padding: 1rem 1.25rem 1.1rem;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  color: #9aa5ce;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.mission5-writeup-list strong { color: #c0caf5; }
+.mission5-writeup-list code {
+  padding: 0.12em 0.35em;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  color: #7dcfff;
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+/* Sample form (reference) */
+.mission5-visual-body {
+  padding: 1.25rem 1.25rem 1rem;
+}
+.mission5-visual-caption {
+  font-size: 0.8125rem;
+  color: #9aa5ce;
+  margin: 0 0 1rem 0;
+  text-align: center;
+  line-height: 1.4;
+}
+.mission5-sample-form-wrap {
+  padding: 1rem 1.25rem;
+  background: rgba(26, 27, 38, 0.9);
+  border: 1px solid rgba(166, 173, 200, 0.2);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.mission5-sample-form fieldset {
+  border: 1px solid rgba(166, 173, 200, 0.18);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.mission5-sample-form legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: #c0caf5;
+}
+.mission5-sample-form label {
+  display: block;
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #a9b1d6;
+}
+.mission5-sample-form input,
+.mission5-sample-form textarea {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(166, 173, 200, 0.2);
+  background: rgba(15, 23, 42, 0.6);
+  color: #e5e7eb;
+  outline: none;
+}
+.mission5-sample-form input:focus,
+.mission5-sample-form textarea:focus {
+  border-color: rgba(52, 211, 153, 0.7);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.12);
+}
+.mission5-sample-help {
+  margin: 0.5rem 0 0;
+  color: #565f89;
+  font-size: 0.8rem;
+}
+.mission5-sample-form button {
+  margin-top: 1rem;
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: #34d399;
+  color: #0b1220;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Preview: style the compiled output even without classes */
+.mission5-preview-inner { display: grid; gap: 0.9rem; }
+.mission5-preview-render form {
+  background: rgba(26, 27, 38, 0.65);
+  border: 1px solid rgba(166, 173, 200, 0.15);
+  border-radius: 14px;
+  padding: 1rem;
+}
+.mission5-preview-render fieldset {
+  border: 1px solid rgba(166, 173, 200, 0.18);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.mission5-preview-render legend {
+  padding: 0 0.5rem;
+  font-weight: 800;
+  color: #c0caf5;
+}
+.mission5-preview-render label {
+  display: block;
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #a9b1d6;
+}
+.mission5-preview-render input,
+.mission5-preview-render textarea {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(166, 173, 200, 0.2);
+  background: rgba(15, 23, 42, 0.65);
+  color: #e5e7eb;
+  outline: none;
+}
+.mission5-preview-render input:focus,
+.mission5-preview-render textarea:focus {
+  border-color: rgba(52, 211, 153, 0.75);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.12);
+}
+.mission5-preview-render p {
+  margin: 0.5rem 0 0;
+  color: #565f89;
+  font-size: 0.8rem;
+}
+.mission5-preview-render button {
+  margin-top: 1rem;
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: #34d399;
+  color: #0b1220;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mission5-preview-render button:active { transform: scale(0.99); }
+
+/* Diagnostics / validation */
+.mission5-validation {
+  display: none;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  color: #9aa5ce;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.mission5-validation.mission5-validation--visible { display: block; }
+.mission5-validation-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.35rem 0;
+}
+.mission5-validation-bullet {
+  flex: 0 0 auto;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+  background: rgba(52, 211, 153, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  margin-top: 0.05rem;
+}
+.mission5-validation-item--fail .mission5-validation-bullet {
+  background: rgba(248, 113, 113, 0.12);
+  color: #fb7185;
+  border-color: rgba(248, 113, 113, 0.18);
+}
+
+/* Buttons: make primary match mission accent */
+.studio-page--mission5 .studio-btn--primary {
+  background: #34d399;
+  color: #0b1220;
+}
+.studio-page--mission5 .studio-btn--primary:hover { background: #6ee7b7; }
+.studio-page--mission5 .studio-btn--secondary {
+  border-color: rgba(166, 173, 200, 0.25);
+  color: #cbd5e1;
+}
+.studio-page--mission5 .studio-btn--secondary:hover {
+  background: rgba(148, 163, 184, 0.1);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+/* Badge overlay */
+.mission5-badge-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 10000;
+}
+.mission5-badge-overlay--visible { display: flex; }
+.mission5-badge-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mission5-confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 16px;
+  opacity: 0.9;
+  animation: mission5-confetti-fall 1.2s ease-out forwards;
+}
+@keyframes mission5-confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+.mission5-badge-card {
+  position: relative;
+  width: min(520px, 100%);
+  background: rgba(26, 27, 38, 0.92);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 18px;
+  padding: 1.25rem 1.25rem 1.1rem;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.mission5-badge-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(52, 211, 153, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #34d399;
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+.mission5-badge-title {
+  margin: 0 0 0.35rem 0;
+  color: #e5e7eb;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+.mission5-badge-desc {
+  margin: 0 0 0.6rem 0;
+  color: #a9b1d6;
+  line-height: 1.45;
+  font-size: 0.95rem;
+}
+.mission5-badge-oneliner {
+  margin: 0 0 0.9rem 0;
+  color: #9aa5ce;
+  font-size: 0.9rem;
+}
+.mission5-badge-oneliner code {
+  padding: 0.12em 0.35em;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  color: #7dcfff;
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.9em;
+}
+.mission5-badge-btn {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 14px;
+  background: #34d399;
+  color: #0b1220;
+  font-weight: 900;
+  cursor: pointer;
+}
+.mission5-badge-btn:hover { background: #6ee7b7; }
+.mission5-badge-btn:active { transform: scale(0.99); }
+
+/* Mobile polish */
+.studio-page--mission5 .code-snippet,
+.studio-page--mission5 .code-line { min-height: 44px; }
+.studio-page--mission5 .studio-build-pool,
+.studio-page--mission5 .studio-build-canvas { min-height: 96px; padding: 1rem; }
+@media (max-width: 480px) {
+  .studio-page--mission5 .studio-actions { flex-direction: column; }
+  .studio-page--mission5 .studio-btn { width: 100%; justify-content: center; }
+}
+

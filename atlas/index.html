@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Answer Atlas — ARCHITECT // 5</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/code-theme.css" />
+  <link rel="stylesheet" href="atlas.css" />
+</head>
+<body class="atlas">
+  <header class="atlas-header">
+    <div class="atlas-header-left">
+      <a class="atlas-back" href="../dashboard.html" aria-label="Back to dashboard">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+      </a>
+      <div class="atlas-brand">
+        <div class="atlas-brand-title">Answer Atlas</div>
+        <div class="atlas-brand-sub">ARCHITECT <span class="atlas-slash">//</span> 5 · Mission blueprints</div>
+      </div>
+    </div>
+    <div class="atlas-header-right">
+      <button type="button" class="atlas-chip" id="atlas-mode-toggle" aria-pressed="false" title="Toggle Focus Mode">
+        <i class="fas fa-bolt" aria-hidden="true"></i>
+        Focus mode
+      </button>
+      <button type="button" class="atlas-chip" id="atlas-xray-toggle" aria-pressed="false" title="Toggle X-Ray Mode (preview outlines)">
+        <i class="fas fa-microscope" aria-hidden="true"></i>
+        X-Ray
+      </button>
+      <button type="button" class="atlas-chip" id="atlas-randomize" title="Shuffle contract (mission 5)">
+        <i class="fas fa-shuffle" aria-hidden="true"></i>
+        Shuffle
+      </button>
+    </div>
+  </header>
+
+  <main class="atlas-main">
+    <aside class="atlas-nav" aria-label="Mission list">
+      <div class="atlas-nav-top">
+        <div class="atlas-nav-title">Missions</div>
+        <div class="atlas-nav-hint">One look → understand the whole system.</div>
+        <div class="atlas-nav-search">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="atlas-search" type="search" placeholder="Search missions…" autocomplete="off" />
+        </div>
+      </div>
+      <div class="atlas-mission-list" id="atlas-mission-list"></div>
+
+      <div class="atlas-nav-footer">
+        <div class="atlas-nav-footer-title">How to use</div>
+        <ul class="atlas-nav-footer-list">
+          <li><strong>Select</strong> a mission</li>
+          <li><strong>Preview</strong> what correct looks like</li>
+          <li><strong>Copy</strong> the blueprint if needed</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="atlas-stage" aria-label="Blueprint stage">
+      <div class="atlas-stage-top">
+        <div class="atlas-stage-title" id="atlas-title">—</div>
+        <div class="atlas-stage-sub" id="atlas-subtitle">—</div>
+
+        <div class="atlas-metrics" id="atlas-metrics" aria-label="One-glance metrics"></div>
+      </div>
+
+      <div class="atlas-grid">
+        <section class="atlas-panel atlas-panel--preview" aria-label="Live preview">
+          <div class="atlas-panel-head">
+            <div class="atlas-panel-head-left">
+              <i class="fas fa-eye" aria-hidden="true"></i>
+              <span>Preview</span>
+            </div>
+            <div class="atlas-panel-head-right">
+              <span class="atlas-pill" id="atlas-contract-pill">Contract: —</span>
+            </div>
+          </div>
+          <div class="atlas-panel-body atlas-preview-wrap">
+            <iframe class="atlas-preview" id="atlas-preview" title="Rendered answer preview" sandbox></iframe>
+          </div>
+          <div class="atlas-panel-foot" id="atlas-preview-foot">Safe sandbox preview. No navigation.</div>
+        </section>
+
+        <section class="atlas-panel atlas-panel--code" aria-label="Answer code">
+          <div class="atlas-panel-head">
+            <div class="atlas-panel-head-left">
+              <i class="fas fa-code" aria-hidden="true"></i>
+              <span>Blueprint</span>
+            </div>
+            <div class="atlas-panel-head-right">
+              <button type="button" class="atlas-btn" id="atlas-copy">
+                <i class="fas fa-copy" aria-hidden="true"></i>
+                Copy
+              </button>
+            </div>
+          </div>
+          <div class="atlas-panel-body">
+            <pre class="atlas-code"><code id="atlas-code"></code></pre>
+          </div>
+          <div class="atlas-panel-foot" id="atlas-code-foot">This is the final correct output (not a guess).</div>
+        </section>
+
+        <section class="atlas-panel atlas-panel--insight" aria-label="One-look explanation">
+          <div class="atlas-panel-head">
+            <div class="atlas-panel-head-left">
+              <i class="fas fa-brain" aria-hidden="true"></i>
+              <span>One-look understanding</span>
+            </div>
+          </div>
+          <div class="atlas-panel-body">
+            <div class="atlas-insight" id="atlas-insight"></div>
+          </div>
+          <div class="atlas-panel-foot">Learn structure, then scale it.</div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="atlas-toast" id="atlas-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="atlas.js"></script>
+</body>
+</html>
+

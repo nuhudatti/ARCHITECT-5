@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mission 1: Lists — ARCHITECT // 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/code-theme.css" />
+  <link rel="stylesheet" href="css/mission-1-studio.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="code-page">
+  <header class="code-header sticky top-0 z-20 flex items-center justify-between gap-3">
+    <a href="dashboard.html" class="font-medium"><i class="fas fa-arrow-left mr-2" aria-hidden="true"></i> ARCHITECT // 5</a>
+    <span class="text-sm text-gray-500 truncate">Mission 1 · Lists</span>
+  </header>
+
+  <main class="architect-container max-w-6xl mx-auto py-4 sm:py-6">
+    <div class="mb-4 sm:mb-5">
+      <h1 class="text-lg sm:text-xl font-semibold text-white mb-1">Build the list markup</h1>
+      <p class="text-sm text-gray-400">Recreate the content below using the snippets. Pick the right pieces and put them in the right order in each block.</p>
+    </div>
+
+    <!-- What to build: different example (structure only — not the same text as snippets) -->
+    <section class="mission1-ref-wrap" aria-label="Target content to build">
+      <div class="mission1-ref-card">
+        <div class="mission1-ref-title"><i class="fas fa-bullseye mr-2" aria-hidden="true"></i> What to build</div>
+        <div class="mission1-ref-body">
+          <p class="mission1-ref-block-label">First block: a list where order matters (steps, sequence).</p>
+          <ol class="mission1-ref-list mission1-ref-list--ordered">
+            <li>Preheat the oven to 180°C</li>
+            <li>Mix flour and sugar in a bowl</li>
+            <li>Pour into the tin and bake for 40 minutes</li>
+          </ol>
+          <p class="mission1-ref-block-label">Second block: a list where order does not matter (items, set).</p>
+          <ul class="mission1-ref-list mission1-ref-list--bullets">
+            <li>Eggs</li>
+            <li>Butter</li>
+            <li>Milk</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="mission-grid">
+      <div class="code-panel">
+        <div class="code-panel-title"><i class="fas fa-puzzle-piece mr-2" aria-hidden="true"></i> Snippets — pick and place in the blocks below</div>
+        <div class="code-panel-body p-4 drag-drop-target" id="mission1-pool" data-list-type="pool">
+          <div class="flex flex-wrap gap-2 min-h-[80px]" id="mission1-snippets"></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="code-panel">
+          <div class="code-panel-title"><i class="fas fa-cube mr-2" aria-hidden="true"></i> First block</div>
+          <div class="code-panel-body drag-drop-target" id="mission1-ol" data-list-type="ol">
+            <div class="code-lines" id="mission1-ol-lines"></div>
+          </div>
+        </div>
+        <div class="code-panel">
+          <div class="code-panel-title"><i class="fas fa-cube mr-2" aria-hidden="true"></i> Second block</div>
+          <div class="code-panel-body drag-drop-target" id="mission1-ul" data-list-type="ul">
+            <div class="code-lines" id="mission1-ul-lines"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live web view: real rendered output as they build -->
+    <section class="live-webview-wrap" aria-label="Live preview of your lists">
+      <div class="live-webview">
+        <div class="live-webview-header mission1-preview-toolbar">
+          <span class="live-webview-dot"></span>
+          <span class="live-webview-dot"></span>
+          <span class="live-webview-dot"></span>
+          <span class="live-webview-title">Live preview</span>
+          <div class="mission1-integrity" id="mission1-integrity" aria-live="polite">
+            <span class="mission1-integrity-breakdown" id="mission1-integrity-breakdown">—</span>
+            <span class="mission1-integrity-value" id="mission1-integrity-value">0%</span>
+          </div>
+        </div>
+        <div class="live-webview-body">
+          <div class="live-webview-section">
+            <div class="live-webview-label">First block</div>
+            <div id="mission1-preview-ol" class="live-webview-render" aria-live="polite"></div>
+          </div>
+          <div class="live-webview-section">
+            <div class="live-webview-label">Second block</div>
+            <div id="mission1-preview-ul" class="live-webview-render" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <button type="button" id="mission1-reset" class="btn-reset btn-block-mobile order-2 sm:order-1">Reset</button>
+      <button type="button" id="mission1-deploy" class="btn-deploy btn-block-mobile order-1 sm:order-2"><i class="fas fa-rocket mr-2" aria-hidden="true"></i> Deploy</button>
+    </div>
+
+    <div id="mission1-feedback" class="mt-6 hidden code-feedback" role="status" aria-live="polite"></div>
+
+    <!-- Unmissable deploy result: fixed overlay so user never has to scroll -->
+    <div id="mission1-result-overlay" class="deploy-result-overlay deploy-result-overlay--hidden" role="alert" aria-live="assertive" aria-modal="true" aria-hidden="true">
+      <div class="deploy-result-overlay-backdrop" id="mission1-result-overlay-backdrop"></div>
+      <div class="deploy-result-overlay-card" id="mission1-result-overlay-card">
+        <div class="deploy-result-overlay-content" id="mission1-result-overlay-content"></div>
+        <button type="button" id="mission1-result-dismiss" class="deploy-result-overlay-dismiss deploy-result-overlay-dismiss--hidden" aria-label="Try again">Try again</button>
+      </div>
+    </div>
+
+    <div id="puzzle-drop-preview" class="puzzle-drop-preview" aria-hidden="true">Drop as #1</div>
+
+    <div id="mission1-badge-overlay" class="mission1-badge-overlay" aria-hidden="true" role="dialog" aria-labelledby="mission1-badge-title">
+      <div class="mission1-badge-confetti" id="mission1-badge-confetti" aria-hidden="true"></div>
+      <div class="mission1-badge-card">
+        <div class="mission1-badge-icon" aria-hidden="true"><i class="fas fa-crown"></i></div>
+        <h2 id="mission1-badge-title" class="mission1-badge-title">Lists Master</h2>
+        <p class="mission1-badge-desc">Both structures complete.</p>
+        <button type="button" id="mission1-badge-home" class="mission1-badge-btn"><i class="fas fa-home" aria-hidden="true"></i> Take me home</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/mission-1.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0a05" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Data Grid — Tables · ARCHITECT // 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/code-theme.css" />
+  <link rel="stylesheet" href="css/mission-6-studio.css" />
+  <link rel="stylesheet" href="css/mission-4-tables.css" />
+</head>
+<body class="studio-page studio-page--mission4">
+  <header class="studio-header mission4-header">
+    <a href="dashboard.html" class="studio-header-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> ARCHITECT // 5</a>
+    <span class="studio-header-tag mission4-header-tag"><i class="fas fa-table" aria-hidden="true"></i> Data Grid</span>
+  </header>
+
+  <main class="studio-main">
+    <div class="studio-intro mission4-intro">
+      <h1 class="studio-intro-title">Wire the Data Grid</h1>
+      <p class="studio-intro-desc">Build a <strong>semantic table</strong> line by line. The example shows the <strong>goal</strong>; the snippets use different wording — only the <strong>rules</strong> tell you which line goes where. Place each snippet in the <strong>correct order</strong> in the construction area.</p>
+    </div>
+
+    <section class="mission4-writeup-wrap" aria-label="Rules">
+      <div class="mission4-writeup-card">
+        <div class="mission4-writeup-label">
+          <i class="fas fa-scroll" aria-hidden="true"></i>
+          <span>Rules — only these tell you the right line</span>
+        </div>
+        <ul class="mission4-writeup-list">
+          <li>Line 1: open <strong><code>&lt;table&gt;</code></strong>. No <code>div</code> or <code>section</code>.</li>
+          <li>Line 2: <strong><code>&lt;caption&gt;</code></strong> with the exact text <strong>Week 1 schedule</strong> (no other caption text).</li>
+          <li>Line 3: open <strong><code>&lt;thead&gt;</code></strong>. Then one <strong><code>&lt;tr&gt;</code></strong> with three <strong><code>&lt;th&gt;</code></strong> cells: <strong>Day</strong>, <strong>Session</strong>, <strong>Topic</strong> (in that order). Close <code>&lt;/tr&gt;</code> then <code>&lt;/thead&gt;</code>.</li>
+          <li>Then open <strong><code>&lt;tbody&gt;</code></strong>. First data row: <strong><code>&lt;tr&gt;</code></strong> with <strong><code>&lt;td&gt;</code></strong> cells <strong>Mon</strong>, <strong>AM</strong>, <strong>Kickoff</strong>. Close <code>&lt;/tr&gt;</code>. Second row: <strong><code>&lt;tr&gt;</code></strong> with <strong><code>&lt;td&gt;</code></strong> cells <strong>Tue</strong>, <strong>PM</strong>, <strong>Review</strong>. Close <code>&lt;/tr&gt;</code>, then <code>&lt;/tbody&gt;</code>, then <code>&lt;/table&gt;</code>.</li>
+          <li>Order matters. If you get stuck, use <strong>Undo</strong> and follow the <strong>Next</strong> hint.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="studio-layout">
+      <section class="studio-ref mission4-ref-wrap" aria-label="What to build">
+        <div class="studio-ref-card mission4-visual-card">
+          <div class="studio-ref-label mission4-ref-label">
+            <i class="fas fa-eye" aria-hidden="true"></i>
+            <span>What to build</span>
+          </div>
+          <div class="mission4-visual-body">
+            <p class="mission4-visual-caption">A table with caption and one header row, then two data rows. Match structure and text.</p>
+            <div class="mission4-sample-table-wrap">
+              <table class="mission4-sample-table" aria-hidden="true">
+                <caption class="mission4-sample-caption">Week 1 schedule</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Day</th>
+                    <th scope="col">Session</th>
+                    <th scope="col">Topic</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Mon</td>
+                    <td>AM</td>
+                    <td>Kickoff</td>
+                  </tr>
+                  <tr>
+                    <td>Tue</td>
+                    <td>PM</td>
+                    <td>Review</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio-build">
+        <div class="studio-build-card mission4-build-card">
+          <div class="studio-build-label mission4-build-label">
+            <i class="fas fa-cubes" aria-hidden="true"></i>
+            <span>Snippets — tap one, then tap the construction area to place it</span>
+          </div>
+          <div class="studio-build-pool studio-pool-inner drag-drop-target" id="mission4-pool" data-list-type="pool">
+            <!-- Snippets rendered by JS -->
+          </div>
+        </div>
+        <div class="studio-build-card mission4-build-card mission4-canvas-card">
+          <div class="studio-build-label mission4-build-label">
+            <i class="fas fa-list-ol" aria-hidden="true"></i>
+            <span>Table structure — guided build</span>
+            <span class="mission4-next-hint" id="mission4-next-hint"></span>
+            <button type="button" class="mission4-undo-btn" id="mission4-undo" aria-label="Undo last line">Undo</button>
+          </div>
+          <div class="studio-build-canvas drag-drop-target" id="mission4-canvas" data-list-type="lines">
+            <div class="code-lines mission4-code-lines" id="mission4-lines"></div>
+          </div>
+          <p class="mission4-canvas-hint">
+            <i class="fas fa-hand-pointer" aria-hidden="true"></i>
+            <span>Tap a snippet, then tap the construction area to place it. Or drag.</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="studio-preview-wrap">
+        <div class="studio-preview-toolbar">
+          <span class="studio-preview-label">Your output</span>
+          <div class="studio-integrity mission4-integrity" id="mission4-integrity" aria-live="polite">
+            <span class="studio-integrity-breakdown" id="mission4-integrity-breakdown">—</span>
+            <span class="studio-integrity-value" id="mission4-integrity-value">0%</span>
+          </div>
+        </div>
+        <div class="studio-preview-panel mission4-preview-panel">
+          <div class="studio-preview-inner mission4-preview-inner">
+            <div id="mission4-preview-table" class="studio-preview-render mission4-preview-render" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="studio-actions">
+      <button type="button" id="mission4-reset" class="studio-btn mission4-btn mission4-btn--secondary">Reset</button>
+      <button type="button" id="mission4-deploy" class="studio-btn mission4-btn mission4-btn--primary"><i class="fas fa-rocket" aria-hidden="true"></i> Deploy</button>
+    </div>
+
+    <div id="mission4-feedback" class="studio-feedback hidden" role="status" aria-live="polite"></div>
+
+    <div id="mission4-result-overlay" class="deploy-result-overlay deploy-result-overlay--hidden" role="alert" aria-live="assertive" aria-modal="true" aria-hidden="true">
+      <div class="deploy-result-overlay-backdrop" id="mission4-result-overlay-backdrop"></div>
+      <div class="deploy-result-overlay-card" id="mission4-result-overlay-card">
+        <div class="deploy-result-overlay-content" id="mission4-result-overlay-content"></div>
+        <button type="button" id="mission4-result-dismiss" class="deploy-result-overlay-dismiss deploy-result-overlay-dismiss--hidden" aria-label="Try again">Try again</button>
+      </div>
+    </div>
+
+    <div id="mission4-drop-preview" class="puzzle-drop-preview mission4-drop-preview" aria-hidden="true">Drop here</div>
+
+    <div id="mission4-badge-overlay" class="mission4-badge-overlay" aria-hidden="true" role="dialog" aria-labelledby="mission4-badge-title">
+      <div class="mission4-badge-confetti" id="mission4-badge-confetti" aria-hidden="true"></div>
+      <div class="mission4-badge-card">
+        <div class="mission4-badge-icon" aria-hidden="true"><i class="fas fa-table"></i></div>
+        <h2 id="mission4-badge-title" class="mission4-badge-title">Data Grid Master</h2>
+        <p class="mission4-badge-desc">You wired a semantic table. Caption, thead, tbody, th, td — structure that scales.</p>
+        <p class="mission4-badge-oneliner"><code>&lt;table&gt;</code> is for tabular data. You built it right.</p>
+        <button type="button" id="mission4-badge-home" class="mission4-badge-btn"><i class="fas fa-home" aria-hidden="true"></i> Take me home</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/mission-4-tables.js"></script>
+</body>
+</html>

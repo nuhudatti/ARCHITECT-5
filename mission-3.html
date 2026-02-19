@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16161a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Studio: Media node — ARCHITECT // 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/code-theme.css" />
+  <link rel="stylesheet" href="css/mission-6-studio.css" />
+  <link rel="stylesheet" href="css/mission-3-media.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="studio-page studio-page--mission3">
+  <header class="studio-header">
+    <a href="dashboard.html" class="studio-header-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> ARCHITECT // 5</a>
+    <span class="studio-header-tag">Images · Advanced</span>
+  </header>
+
+  <main class="studio-main">
+    <div class="studio-intro">
+      <h1 class="studio-intro-title">Bind visual media to context</h1>
+      <p class="studio-intro-desc">Follow the <strong>rules below</strong>. Build <strong>two</strong> semantic figures in order. No guessing — only the writeup and structure rules lead to the solution.</p>
+    </div>
+
+    <!-- Writeup: rules only (no code) — must follow these to pass -->
+    <section class="mission3-writeup-wrap" aria-label="Rules">
+      <div class="mission3-writeup-card">
+        <div class="mission3-writeup-label">
+          <i class="fas fa-scroll" aria-hidden="true"></i>
+          <span>Rules — follow these exactly</span>
+        </div>
+        <ul class="mission3-writeup-list">
+          <li>Use the <strong>semantic wrapper</strong> for self-contained media. Do not use a generic container.</li>
+          <li>Each image must have a <strong>meaningful <code>alt</code></strong> that describes the content for accessibility. Filename or empty alt fails.</li>
+          <li>Bind the caption to the media with the <strong>semantic caption element</strong>. A paragraph is not a caption.</li>
+          <li>Build <strong>two figures</strong> in the order shown: first the workspace image with caption &ldquo;Laptop workspace setup&rdquo;, then the team image with caption &ldquo;Team meeting&rdquo;.</li>
+          <li>Inside each figure: opening wrapper, then the image tag, then the caption, then closing wrapper. No other order is valid.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="studio-layout">
+      <section class="studio-ref mission3-ref-wrap" aria-label="What to build">
+        <div class="studio-ref-card mission3-visual-card">
+          <div class="studio-ref-label">
+            <i class="fas fa-image" aria-hidden="true"></i>
+            <span>What to build (order matters)</span>
+          </div>
+          <div class="mission3-visual-body">
+            <p class="mission3-visual-caption">Two figures in this order. Match structure and captions from the rules.</p>
+            <div class="mission3-sample-row">
+              <figure class="mission3-sample-figure" aria-hidden="true">
+                <span class="mission3-sample-img mission3-sample-img--1"></span>
+                <figcaption class="mission3-sample-caption">Laptop workspace setup</figcaption>
+              </figure>
+              <figure class="mission3-sample-figure" aria-hidden="true">
+                <span class="mission3-sample-img mission3-sample-img--2"></span>
+                <figcaption class="mission3-sample-caption">Team meeting</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio-build">
+        <div class="studio-build-card">
+          <div class="studio-build-label">
+            <i class="fas fa-cubes" aria-hidden="true"></i>
+            <span>Snippets — pick and place in the correct block and order</span>
+          </div>
+          <div class="studio-build-pool studio-pool-inner drag-drop-target" id="mission3-pool" data-list-type="pool">
+            <!-- Snippets rendered here by JS -->
+          </div>
+        </div>
+        <div class="studio-build-card">
+          <div class="studio-build-label">
+            <i class="fas fa-cube" aria-hidden="true"></i>
+            <span>First figure</span>
+          </div>
+          <div class="studio-build-canvas drag-drop-target" id="mission3-figure1" data-list-type="figure1">
+            <div class="code-lines" id="mission3-figure1-lines"></div>
+          </div>
+        </div>
+        <div class="studio-build-card">
+          <div class="studio-build-label">
+            <i class="fas fa-cube" aria-hidden="true"></i>
+            <span>Second figure</span>
+          </div>
+          <div class="studio-build-canvas drag-drop-target" id="mission3-figure2" data-list-type="figure2">
+            <div class="code-lines" id="mission3-figure2-lines"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio-preview-wrap">
+        <div class="studio-preview-toolbar">
+          <span class="studio-preview-label">Your output</span>
+          <div class="studio-integrity" id="mission3-integrity" aria-live="polite">
+            <span class="studio-integrity-breakdown" id="mission3-integrity-breakdown">—</span>
+            <span class="studio-integrity-value" id="mission3-integrity-value">0%</span>
+          </div>
+        </div>
+        <div class="studio-preview-panel studio-preview-panel--design">
+          <div class="studio-preview-inner mission3-preview-inner--two">
+            <div id="mission3-preview-figure" class="studio-preview-render mission3-preview-render" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="studio-actions">
+      <button type="button" id="mission3-reset" class="studio-btn studio-btn--secondary">Reset</button>
+      <button type="button" id="mission3-deploy" class="studio-btn studio-btn--primary"><i class="fas fa-rocket" aria-hidden="true"></i> Deploy</button>
+    </div>
+
+    <div id="mission3-feedback" class="studio-feedback hidden" role="status" aria-live="polite"></div>
+
+    <div id="mission3-result-overlay" class="deploy-result-overlay deploy-result-overlay--hidden" role="alert" aria-live="assertive" aria-modal="true" aria-hidden="true">
+      <div class="deploy-result-overlay-backdrop" id="mission3-result-overlay-backdrop"></div>
+      <div class="deploy-result-overlay-card" id="mission3-result-overlay-card">
+        <div class="deploy-result-overlay-content" id="mission3-result-overlay-content"></div>
+        <button type="button" id="mission3-result-dismiss" class="deploy-result-overlay-dismiss deploy-result-overlay-dismiss--hidden" aria-label="Try again">Try again</button>
+      </div>
+    </div>
+
+    <div id="puzzle-drop-preview" class="puzzle-drop-preview" aria-hidden="true">Drop as #1</div>
+
+    <div id="mission3-badge-overlay" class="mission3-badge-overlay" aria-hidden="true" role="dialog" aria-labelledby="mission3-badge-title">
+      <div class="mission3-badge-confetti" id="mission3-badge-confetti" aria-hidden="true"></div>
+      <div class="mission3-badge-card">
+        <div class="mission3-badge-icon" aria-hidden="true"><i class="fas fa-crown"></i></div>
+        <h2 id="mission3-badge-title" class="mission3-badge-title">Links &amp; Images Master</h2>
+        <p class="mission3-badge-desc">Links and Images complete. Structure, attributes, and order.</p>
+        <p class="mission3-badge-oneliner"><code>&lt;figure&gt;</code> binds media with its contextual description.</p>
+        <button type="button" id="mission3-badge-home" class="mission3-badge-btn"><i class="fas fa-home" aria-hidden="true"></i> Take me home</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/mission-3-media.js"></script>
+</body>
+</html>
